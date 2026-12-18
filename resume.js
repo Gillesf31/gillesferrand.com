@@ -1,5 +1,21 @@
 'use strict';
 
+// Share the very same font bytes, even when the HTML is opened locally.
+const fontsReady = Promise.all(resumeFonts.map(async ({ family, weight, data }) => {
+  const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+  const face = new FontFace(family, bytes, { weight });
+  document.fonts.add(face);
+  await face.load();
+}));
+
+function registerFonts(pdf) {
+  for (const { family, weight, data } of resumeFonts) {
+    const name = family + '-' + weight;
+    pdf.addFileToVFS(name + '.ttf', data);
+    pdf.addFont(name + '.ttf', name, 'normal');
+  }
+}
+
 // DOM ranges preserve the browser's line breaks without turning text into a screenshot.
 function* lines(node) {
   const range = document.createRange();
@@ -25,11 +41,10 @@ function* lines(node) {
   }
 }
 
-function drawPage(pdf, blocks) {
+const margin = 32;
+
+function drawPage(pdf, blocks, scale) {
   const first = blocks[0].getBoundingClientRect();
-  const last = blocks.at(-1).getBoundingClientRect();
-  const margin = 32;
-  const scale = Math.min((612 - 2 * margin) / first.width, (792 - 2 * margin) / (last.bottom - first.top));
   const x = left => (612 - first.width * scale) / 2 + (left - first.left) * scale;
   const y = top => margin + (top - first.top) * scale;
 
@@ -38,10 +53,10 @@ function drawPage(pdf, blocks) {
     const style = getComputedStyle(el);
     const link = el.closest('a');
     const size = parseFloat(style.fontSize);
-    const serif = el.closest('h1, h3');
+    const family = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
     const color = link || el.closest('h2') || style.color.startsWith('oklch')
       ? '#873f30' : style.color === 'rgb(107, 99, 96)' ? '#6b6360' : '#2a2523';
-    pdf.setFont(serif ? 'times' : 'helvetica', Number(style.fontWeight) >= 600 ? 'bold' : 'normal');
+    pdf.setFont(family + '-' + style.fontWeight, 'normal');
     pdf.setFontSize(size * scale);
     pdf.setTextColor(color);
     for (const [raw, box] of lines(node)) {
@@ -84,15 +99,21 @@ function downloadResume(button) {
   document.body.append(layout);
   try {
     const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter', compress: true, putOnlyUsedFonts: true });
+    registerFonts(pdf);
     pdf.setProperties({ title: document.title, author: 'Gilles Ferrand' });
     const pages = [[]];
     for (const block of layout.children) {
       if (block.classList.contains('page-start')) pages.push([]);
       pages.at(-1).push(block);
     }
+    // Use one scale for the entire document, based on the tallest page.
+    const height = Math.max(...pages.map(blocks =>
+      blocks.at(-1).getBoundingClientRect().bottom - blocks[0].getBoundingClientRect().top
+    ));
+    const scale = Math.min((612 - 2 * margin) / layout.offsetWidth, (792 - 2 * margin) / height);
     pages.forEach((blocks, i) => {
       if (i) pdf.addPage();
-      drawPage(pdf, blocks);
+      drawPage(pdf, blocks, scale);
     });
     pdf.save(button.dataset.filename);
   } finally {
@@ -101,11 +122,15 @@ function downloadResume(button) {
 }
 
 const download = document.querySelector('.download');
-download.addEventListener('click', () => {
+download.addEventListener('click', async () => {
+  download.disabled = true;
   try {
+    await fontsReady;
     downloadResume(download);
   } catch (error) {
     console.error(error);
     window.print();
+  } finally {
+    download.disabled = false;
   }
 });
