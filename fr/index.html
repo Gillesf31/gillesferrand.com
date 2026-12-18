@@ -7,41 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
-  <style>
-  * { box-sizing: border-box; }
-  html { background: #f3f1ef; }
-  body { margin: 0; color: #2a2523; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  .resume { width: min(8.5in, 100%); margin: 0 auto; padding: 0.62in; background: #fff; }
-  a { color: oklch(0.45 0.09 30); text-decoration: underline 1px; text-underline-offset: 0.18em; }
-  a:hover, a:focus-visible { color: oklch(0.38 0.10 30); text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  @media screen and (max-width: 800px) {
-    header > div:first-of-type > div:first-child { letter-spacing: 0.11em !important; text-wrap: balance; }
-  }
-  @media print { @page { size: letter; margin: 0.55in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
-
-  .actions { float: right; display: flex; gap: 18px; align-items: center; font-size: 14px; }
-  .language { padding: 10px 0; }
-  .download { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; min-height: 38px; border-radius: 6px; background: #873f30; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
-  .download:hover, .download:focus-visible { background: #632c21; color: white; outline-color: #632c21; }
-  @media screen and (max-width: 600px) {
-    .actions { float: none; justify-content: space-between; margin-bottom: 16px; }
-    .download { min-height: 44px; }
-  }
-  @media screen and (max-width: 720px) {
-    .resume { padding: 28px 5vw; overflow-wrap: anywhere; }
-    h1 { font-size: clamp(26px, 7vw, 40px) !important; }
-    .skills { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
-    .skills > div:nth-child(odd):not(:first-child) { margin-top: 10px; }
-  }
-  @media print {
-    @page { margin: 0.45in; }
-    .actions { display: none; }
-    .resume li { line-height: 1.42 !important; margin-bottom: 4px !important; }
-    .resume section { margin-top: 12px !important; }
-    .resume section:nth-of-type(3), .resume h2:nth-of-type(3) { break-before: page; }
-  }
-</style>
+  <link rel="stylesheet" href="../resume.css">
+  <script defer src="../vendor/jspdf-4.2.1.min.js"></script>
+  <script defer src="../resume.js"></script>
   <link rel="canonical" href="https://gillesferrand.com/fr/">
   <link rel="alternate" hreflang="fr" href="https://gillesferrand.com/fr/">
   <link rel="alternate" hreflang="en" href="https://gillesferrand.com/en/">
@@ -52,10 +20,10 @@
 <header style="border-bottom:2px solid #2a2523;padding-bottom:14px;margin-bottom:4px">
   <nav class="actions">
     <a class="language" lang="en" hreflang="en" href="../en/">English</a>
-    <a class="download" href="./Gilles-Ferrand-CV-FR.pdf" download="Gilles-Ferrand-CV-FR.pdf">
+    <button id="pdf" class="download" type="button" data-filename="Gilles-Ferrand-CV-FR.pdf">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
       Télécharger le CV (PDF)
-    </a>
+    </button>
   </nav>
   <h1 style="font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:500;letter-spacing:-0.015em;line-height:1;margin:0">Gilles Ferrand</h1>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:10px">
@@ -118,7 +86,7 @@
   </ul>
 </section>
 
-<section style="margin-top:18px">
+<section class="page-start" style="margin-top:18px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px">
     <h3 style="font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600;margin:0"><a href="https://www.bpce-si.fr/" target="_blank" rel="noopener noreferrer">Informatique Banque Populaire</a></h3>
     <div style="font-size:12px;color:#6b6360">Toulouse, France</div>
@@ -183,7 +151,7 @@
   </ul>
 </section>
 
-<h2 style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.45 0.09 30);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid #ddd6d2">Compétences</h2>
+<h2 class="page-start" style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.45 0.09 30);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid #ddd6d2">Compétences</h2>
 <div class="skills" style="display:grid;grid-template-columns:104px 1fr;gap:8px 20px;margin-top:12px">
   <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6360;padding-top:2px">Front-end</div>
   <div style="font-size:13px;line-height:1.5">Angular (Signals, standalone) · TypeScript · RxJS · Nx · Gestion d’état (NgRx, NGXS) · Storybook · React · JavaScript · Tailwind CSS · HTML · CSS</div>

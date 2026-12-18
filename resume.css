@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+html { background: #f3f1ef; }
+body { margin: 0; color: #2a2523; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.resume { width: min(8.5in, 100%); margin: 0 auto; padding: 0.62in; background: #fff; }
+a { color: oklch(0.45 0.09 30); text-decoration: underline 1px; text-underline-offset: 0.18em; }
+a:hover, a:focus-visible { color: oklch(0.38 0.10 30); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media screen and (max-width: 800px) {
+  header > div:first-of-type > div:first-child { letter-spacing: 0.11em !important; text-wrap: balance; }
+}
+@media print { @page { size: letter; margin: 0.45in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
+
+.actions { float: right; display: flex; gap: 18px; align-items: center; font-size: 14px; }
+.language { padding: 10px 0; }
+.download { border: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; min-height: 38px; border-radius: 6px; background: #873f30; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+.download:target, .download:hover, .download:focus-visible { background: #632c21; color: white; outline: 2px solid #632c21; outline-offset: 3px; }
+@media screen and (max-width: 600px) {
+  .actions { float: none; justify-content: space-between; margin-bottom: 16px; }
+  .download { min-height: 44px; }
+}
+@media screen and (max-width: 720px) {
+  .resume { padding: 28px 5vw; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(26px, 7vw, 40px) !important; }
+  .skills { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+  .skills > div:nth-child(odd):not(:first-child) { margin-top: 10px; }
+}
+@media print {
+
+  .actions { display: none; }
+  .resume li { line-height: 1.42 !important; margin-bottom: 4px !important; }
+  .resume section { margin-top: 12px !important; }
+  .page-start { break-before: page; }
+}
+
+/* A fixed Letter layout keeps phone and desktop downloads consistent. */
+.pdf-layout {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  visibility: hidden;
+  width: 728px;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  -webkit-text-size-adjust: none;
+}
+.pdf-layout h1 { font-size: 40px !important; }
+.pdf-layout header > div:first-of-type > div:first-child { letter-spacing: 0.16em !important; text-wrap: wrap; }
+.pdf-layout .skills { grid-template-columns: 104px 1fr !important; gap: 8px 20px !important; }
+.pdf-layout .skills > div:nth-child(odd):not(:first-child) { margin-top: 0; }
+.pdf-layout h2 { margin-top: 19px !important; }
+.pdf-layout li { line-height: 1.42 !important; margin-bottom: 4px !important; }
+.pdf-layout section { margin-top: 12px !important; }
