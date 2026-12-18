@@ -20,15 +20,27 @@
   }
   @media print { @page { size: letter; margin: 0.55in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
 
-  .language { float: right; font-size: 14px; padding: 8px 0 8px 10px; text-decoration: underline; text-underline-offset: 4px; }
+  .actions { float: right; display: flex; gap: 18px; align-items: center; font-size: 14px; }
+  .language { padding: 10px 0; }
+  .download { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; min-height: 38px; border-radius: 6px; background: #873f30; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+  .download:hover, .download:focus-visible { background: #632c21; color: white; outline-color: #632c21; }
+  @media screen and (max-width: 600px) {
+    .actions { float: none; justify-content: space-between; margin-bottom: 16px; }
+    .download { min-height: 44px; }
+  }
   @media screen and (max-width: 720px) {
     .resume { padding: 28px 5vw; overflow-wrap: anywhere; }
     h1 { font-size: clamp(26px, 7vw, 40px) !important; }
-    .language { padding-top: 4px; }
     .skills { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
     .skills > div:nth-child(odd):not(:first-child) { margin-top: 10px; }
   }
-  @media print { .language { display: none; } }
+  @media print {
+    @page { margin: 0.45in; }
+    .actions { display: none; }
+    .resume li { line-height: 1.42 !important; margin-bottom: 4px !important; }
+    .resume section { margin-top: 12px !important; }
+    .resume section:nth-of-type(3), .resume h2:nth-of-type(3) { break-before: page; }
+  }
 </style>
   <link rel="canonical" href="https://gillesferrand.com/en/">
   <link rel="alternate" hreflang="fr" href="https://gillesferrand.com/fr/">
@@ -38,7 +50,13 @@
 <body>
   <main class="resume">
 <header style="border-bottom:2px solid #2a2523;padding-bottom:14px;margin-bottom:4px">
-  <a class="language" lang="fr" hreflang="fr" href="../fr/">Français</a>
+  <nav class="actions">
+    <a class="language" lang="fr" hreflang="fr" href="../fr/">Français</a>
+    <a class="download" href="./Gilles-Ferrand-Resume-EN.pdf" download="Gilles-Ferrand-Resume-EN.pdf">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      Download résumé (PDF)
+    </a>
+  </nav>
   <h1 style="font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:500;letter-spacing:-0.015em;line-height:1;margin:0">Gilles Ferrand</h1>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:10px">
     <div style="font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:oklch(0.45 0.09 30)">Frontend Developer &amp; Team Lead</div>
