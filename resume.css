@@ -12,7 +12,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media screen and (max-width: 800px) {
   .resume:not(.pdf-layout) .profile { grid-template-columns: 1fr; }
 }
-@media print { @page { size: letter; margin: 0.45in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
+@media print { @page { size: letter; margin: 0.37in 0.45in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
 
 .actions { float: right; display: flex; gap: 18px; align-items: center; font-size: 14px; }
 .language { padding: 10px 0; }
@@ -31,6 +31,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media print {
 
   .actions { display: none; }
+  .resume > p { margin-top: 12px !important; line-height: 1.4 !important; }
   .resume li { line-height: 1.37 !important; margin-bottom: 3px !important; }
   .resume section { margin-top: 12px !important; }
   .page-start { break-before: page; }
