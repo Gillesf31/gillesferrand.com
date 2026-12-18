@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gilles Ferrand | CV / Resume</title>
+  <script>
+    const preferences = navigator.languages || [navigator.language];
+    const language = preferences.map(tag => tag.toLowerCase().split('-')[0])
+      .find(lang => lang === 'fr' || lang === 'en') || 'en';
+    location.replace('./' + language + '/' + location.search + location.hash);
+  </script>
+  <style>
+    body { font: 1rem system-ui; text-align: center; padding: 12vh 1rem; color: #2a2523; background: #f3f1ef; }
+    h1 { font: 2.5rem Georgia, serif; }
+    a { color: #854331; display: inline-block; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Gilles Ferrand</h1>
+  <a href="./fr/">CV en français</a>
+  <a lang="en" href="./en/">Resume in English</a>
+</body>
+</html>
