@@ -12,8 +12,12 @@
   html { background: #f3f1ef; }
   body { margin: 0; color: #2a2523; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   .resume { width: min(8.5in, 100%); margin: 0 auto; padding: 0.62in; background: #fff; }
-  a { color: oklch(0.45 0.09 30); text-decoration: none; }
-  a:hover { color: oklch(0.38 0.10 30); text-decoration: underline; }
+  a { color: oklch(0.45 0.09 30); text-decoration: underline 1px; text-underline-offset: 0.18em; }
+  a:hover, a:focus-visible { color: oklch(0.38 0.10 30); text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media screen and (max-width: 800px) {
+    header > div:first-of-type > div:first-child { letter-spacing: 0.11em !important; text-wrap: balance; }
+  }
   @media print { @page { size: letter; margin: 0.55in; } html { background: #fff; } .resume { width: auto; margin: 0; padding: 0; } li { break-inside: avoid; } h2, section > div:not(:last-child) { break-after: avoid; } h2 { margin-top: 19px !important; } }
 
   .language { float: right; font-size: 14px; padding: 8px 0 8px 10px; text-decoration: underline; text-underline-offset: 4px; }
@@ -37,7 +41,7 @@
   <a class="language" lang="en" hreflang="en" href="../en/">English</a>
   <h1 style="font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:500;letter-spacing:-0.015em;line-height:1;margin:0">Gilles Ferrand</h1>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:10px">
-    <div style="font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:oklch(0.45 0.09 30)">Lead front-end et développeur produit</div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:oklch(0.45 0.09 30)">Développeur front-end et chef d’équipe</div>
     <div style="font-size:12px;color:#6b6360">Télétravail · Québec, Canada · Résidence permanente</div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:12px;color:#6b6360">
