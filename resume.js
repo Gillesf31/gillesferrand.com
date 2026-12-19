@@ -84,8 +84,7 @@ function drawPage(pdf, blocks, scale) {
     }
     if (block.matches('header,h2')) {
       const box = block.getBoundingClientRect();
-      const header = block.matches('header');
-      pdf.setDrawColor(header ? '#2a2523' : '#ddd6d2').setLineWidth(header ? 1.4 : 0.7);
+      pdf.setDrawColor('#ddd6d2').setLineWidth(0.7);
       pdf.line(x(box.left), y(box.bottom), x(box.right), y(box.bottom));
     }
   }
