@@ -41,6 +41,7 @@ header { border-bottom: 1px solid #ddd6d2; padding-bottom: 16px; }
   .resume > p { margin-top: 12px !important; line-height: 1.4 !important; }
   .resume li { line-height: 1.37 !important; margin-bottom: 3px !important; }
   .resume section { margin-top: 12px !important; }
+  .resume { zoom: 0.94; }
   .page-start { break-before: page; }
 }
 
